@@ -154,3 +154,4 @@ The SHADOWTRACE console menu will appear.
 ## 🧪 Build Check
 
 Compile the project with `.\mvnw.cmd clean compile` before running it.
+
