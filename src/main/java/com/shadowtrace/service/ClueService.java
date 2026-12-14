@@ -60,5 +60,4 @@ public java.util.List<Clue> getCluesByCaseId(int caseId) {
     return clueDAO.getCluesByCaseId(caseId);
 }
 
-
 }
