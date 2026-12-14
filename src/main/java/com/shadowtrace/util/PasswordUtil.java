@@ -59,5 +59,7 @@ public class PasswordUtil {
         spec.clearPassword();
 
         return MessageDigest.isEqual(storedHash, enteredHash);
+                
     }
+    
 }
