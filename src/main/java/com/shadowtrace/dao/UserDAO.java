@@ -24,9 +24,9 @@ public class UserDAO {
             String hashedPassword =
                     PasswordUtil.hashPassword(user.getPassword());
 
-            statement.setString(1, user.getUsername());
-            statement.setString(2, user.getEmail());
-            statement.setString(3, hashedPassword);
+            statement.setString(1,user.getUsername());
+            statement.setString(2,user.getEmail());
+            statement.setString(3,hashedPassword);
 
             int rowsInserted = statement.executeUpdate();
 
