@@ -12,6 +12,7 @@ public class Case {
     private String status;
     private String correctAnswer;
     private LocalDateTime createdAt;
+    private String category = "GENERAL";
 
     public Case(int caseId, String title,
                 String description, String difficulty,
@@ -54,6 +55,8 @@ public class Case {
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
 
     public void setCaseId(int caseId) {
         this.caseId = caseId;

@@ -12,7 +12,8 @@ public class DatabaseConnection {
 
     private static final String USER = "root";
 
-    private static final String PASSWORD = "ENTER_YOUR_MYSQL_PASSWORD";
+    private static final String PASSWORD =
+            System.getenv().getOrDefault("SHADOWTRACE_DB_PASSWORD", "");
 
     public static Connection getConnection() {
 
@@ -20,8 +21,6 @@ public class DatabaseConnection {
             Connection connection = DriverManager.getConnection(
                     URL, USER, PASSWORD
             );
-
-            System.out.println("Database connected successfully!");
 
             return connection;
 

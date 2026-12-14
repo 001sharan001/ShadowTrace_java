@@ -9,7 +9,6 @@ import java.sql.PreparedStatement;
 
 public class SolutionDAO {
 
-
 public boolean submitSolution(Solution solution) {
 
     String query = "INSERT INTO solutions "

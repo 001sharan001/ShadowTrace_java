@@ -11,6 +11,16 @@ public class CaseService {
     // CREATE NEW CASE
     public String createCase(String title, String description,
                              String difficulty, String correctAnswer) {
+        return createCase(title, description, difficulty, correctAnswer, "GENERAL", 0);
+    }
+
+    public String createCase(String title, String description,
+                             String difficulty, String correctAnswer, String category) {
+        return createCase(title, description, difficulty, correctAnswer, category, 0);
+    }
+
+    public String createCase(String title, String description,
+                             String difficulty, String correctAnswer, String category, int creatorId) {
 
         if (title == null || title.trim().isEmpty()
                 || description == null || description.trim().isEmpty()) {
@@ -25,6 +35,7 @@ public class CaseService {
         if (correctAnswer == null || correctAnswer.trim().isEmpty()) {
             return "Correct answer is required!";
         }
+        if (category == null || category.trim().isEmpty()) category = "GENERAL";
 
         title = title.trim();
         description = description.trim();
@@ -47,8 +58,9 @@ public class CaseService {
                 correctAnswer,
                 null
         );
+        mysteryCase.setCategory(category.trim().toUpperCase());
 
-        boolean created = caseDAO.createCase(mysteryCase);
+        boolean created = caseDAO.createCase(mysteryCase, creatorId);
 
         if (created) {
             return "Mystery case created successfully!";
@@ -73,7 +85,7 @@ public class CaseService {
         return caseDAO.getCaseById(caseId);
     }
 
-    // UPDATE CASE STATUS
+
     public String updateCaseStatus(int caseId, String status) {
 
         if (caseId <= 0) {

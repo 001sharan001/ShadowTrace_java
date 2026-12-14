@@ -13,10 +13,14 @@ import java.util.ArrayList;
 public class CaseDAO {
 
     public boolean createCase(Case mysteryCase) {
+        return createCase(mysteryCase, 0);
+    }
+
+    public boolean createCase(Case mysteryCase, int createdBy) {
 
         String query = "INSERT INTO cases "
-                + "(title, description, difficulty, status, correct_answer) "
-                + "VALUES (?, ?, ?, ?, ?)";
+                + "(title, description, difficulty, status, correct_answer, category, created_by) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(query)) {
@@ -26,6 +30,8 @@ public class CaseDAO {
             statement.setString(3, mysteryCase.getDifficulty());
             statement.setString(4, mysteryCase.getStatus());
             statement.setString(5, mysteryCase.getCorrectAnswer());
+            statement.setString(6, mysteryCase.getCategory());
+            if (createdBy > 0) statement.setInt(7, createdBy); else statement.setNull(7, java.sql.Types.INTEGER);
 
             int rowsInserted = statement.executeUpdate();
 
@@ -42,7 +48,9 @@ public class CaseDAO {
 
         List<Case> cases = new ArrayList<>();
 
-        String query = "SELECT * FROM cases";
+        String query = "SELECT case_id, title, description, difficulty, status, "
+                + "created_at, category FROM cases WHERE is_active = TRUE "
+                + "ORDER BY case_id";
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(query);
@@ -56,9 +64,10 @@ public class CaseDAO {
                         result.getString("description"),
                         result.getString("difficulty"),
                         result.getString("status"),
-                        result.getString("correct_answer"),
+                        null,
                         result.getTimestamp("created_at").toLocalDateTime()
                 );
+                mysteryCase.setCategory(result.getString("category"));
 
                 cases.add(mysteryCase);
             }
@@ -73,7 +82,9 @@ public class CaseDAO {
 
     public Case getCaseById(int caseId) {
 
-        String query = "SELECT * FROM cases WHERE case_id = ?";
+        String query = "SELECT case_id, title, description, difficulty, status, "
+                + "created_at, category FROM cases "
+                + "WHERE case_id = ? AND is_active = TRUE";
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(query)) {
@@ -84,15 +95,17 @@ public class CaseDAO {
 
                 if (result.next()) {
 
-                    return new Case(
+                    Case mysteryCase = new Case(
                             result.getInt("case_id"),
                             result.getString("title"),
                             result.getString("description"),
                             result.getString("difficulty"),
                             result.getString("status"),
-                            result.getString("correct_answer"),
+                            null,
                             result.getTimestamp("created_at").toLocalDateTime()
                     );
+                    mysteryCase.setCategory(result.getString("category"));
+                    return mysteryCase;
                 }
             }
 

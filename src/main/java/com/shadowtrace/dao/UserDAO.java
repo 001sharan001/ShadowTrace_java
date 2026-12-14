@@ -20,7 +20,7 @@ public class UserDAO {
              PreparedStatement statement =
                      connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
 
-            // Hash the password before storing it
+
             String hashedPassword =
                     PasswordUtil.hashPassword(user.getPassword());
 
@@ -92,13 +92,10 @@ public User loginUser(String email, String password) {
 
                 if (isValid) {
 
-                    return new User(
-                            result.getInt("user_id"),
-                            result.getString("username"),
-                            result.getString("email"),
-                            storedPassword,
-                            result.getTimestamp("created_at").toLocalDateTime()
-                    );
+                    User user = new User(result.getInt("user_id"), result.getString("username"),
+                            result.getString("email"), storedPassword,
+                            result.getTimestamp("created_at").toLocalDateTime());
+                    return user;
                 }
             }
         }

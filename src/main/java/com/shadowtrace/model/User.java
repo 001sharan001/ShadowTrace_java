@@ -42,6 +42,7 @@ public class User {
         return createdAt;
     }
 
+
     public void setUserId(int userId) {
         this.userId = userId;
     }
@@ -61,4 +62,5 @@ public class User {
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
+
 }

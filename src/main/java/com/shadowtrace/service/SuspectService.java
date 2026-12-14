@@ -1,5 +1,4 @@
 
-
 package com.shadowtrace.service;
 
 import com.shadowtrace.dao.SuspectDAO;
@@ -9,64 +8,117 @@ public class SuspectService {
 
     private SuspectDAO suspectDAO = new SuspectDAO();
 
-
-public String addSuspect(int caseId, String name, int age,
-                         String occupation, String description) {
-
-    if (caseId <= 0) {
-        return "Invalid Case ID!";
+    // Add New Suspect
+    public String addSuspect(int caseId, String name, int age,
+                             String occupation, String description) {
+        return addSuspect(caseId, name, age, occupation, description, false);
     }
 
-    if (name == null || name.trim().isEmpty()
-            || occupation == null || occupation.trim().isEmpty()
-            || description == null || description.trim().isEmpty()) {
-        return "All suspect details are required!";
+    public String addSuspect(int caseId, String name, int age,
+                             String occupation, String description, boolean guilty) {
+
+        if (caseId <= 0) {
+            return "Invalid Case ID!";
+        }
+
+        if (name == null || name.trim().isEmpty()
+                || occupation == null || occupation.trim().isEmpty()
+                || description == null || description.trim().isEmpty()) {
+            return "All suspect details are required!";
+        }
+
+        if (age <= 0 || age > 120) {
+            return "Invalid age!";
+        }
+
+        CaseService caseService = new CaseService();
+
+        if (caseService.getCaseById(caseId) == null) {
+            return "Case not found!";
+        }
+
+        Suspect suspect = new Suspect(
+                0,
+                caseId,
+                name.trim(),
+                age,
+                occupation.trim(),
+                description.trim(),
+                guilty
+        );
+
+        boolean added = suspectDAO.addSuspect(suspect);
+
+        if (added) {
+            return "Suspect added successfully!";
+        }
+
+        return "Failed to add suspect!";
     }
 
-    if (age <= 0 || age > 120) {
-        return "Invalid age!";
+    // View Suspects by Case ID
+    public java.util.List<Suspect> getSuspectsByCaseId(int caseId) {
+
+        if (caseId <= 0) {
+            return new java.util.ArrayList<>();
+        }
+
+        CaseService caseService = new CaseService();
+
+        if (caseService.getCaseById(caseId) == null) {
+            return new java.util.ArrayList<>();
+        }
+
+        return suspectDAO.getSuspectsByCaseId(caseId);
     }
 
-    CaseService caseService = new CaseService();
+    // Update Existing Suspect
+    public String updateSuspect(int suspectId, String name, int age,
+                                String occupation, String description) {
 
-    if (caseService.getCaseById(caseId) == null) {
-        return "Case not found!";
+        if (suspectId <= 0) {
+            return "Invalid Suspect ID!";
+        }
+
+        if (name == null || name.trim().isEmpty()
+                || occupation == null || occupation.trim().isEmpty()
+                || description == null || description.trim().isEmpty()) {
+            return "All suspect details are required!";
+        }
+
+        if (age <= 0 || age > 120) {
+            return "Invalid age!";
+        }
+
+        Suspect suspect = new Suspect(
+                suspectId,
+                0,
+                name.trim(),
+                age,
+                occupation.trim(),
+                description.trim(),
+                false
+        );
+
+        boolean updated = suspectDAO.updateSuspect(suspect);
+
+        if (updated) {
+            return "Suspect updated successfully!";
+        }
+
+        return "Suspect not found or update failed!";
     }
 
-    Suspect suspect = new Suspect(
-            0,
-            caseId,
-            name.trim(),
-            age,
-            occupation.trim(),
-            description.trim(),
-            false
-    );
+    public String deleteSuspect(int suspectId) {
+        if (suspectId <= 0) {
+            return "Invalid Suspect ID!";
+        }
 
-    boolean added = suspectDAO.addSuspect(suspect);
+        boolean deleted = suspectDAO.deleteSuspect(suspectId);
+        if (deleted) {
+            return "Suspect deleted successfully!";
+        }
 
-    if (added) {
-        return "Suspect added successfully!";
+        return "Suspect not found or delete failed!";
     }
-
-    return "Failed to add suspect!";
-}
-
-
-public java.util.List<Suspect> getSuspectsByCaseId(int caseId) {
-
-    if (caseId <= 0) {
-        return new java.util.ArrayList<>();
-    }
-
-    CaseService caseService = new CaseService();
-
-    if (caseService.getCaseById(caseId) == null) {
-        return new java.util.ArrayList<>();
-    }
-
-    return suspectDAO.getSuspectsByCaseId(caseId);
-}
-
-
 }

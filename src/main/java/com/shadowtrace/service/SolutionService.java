@@ -4,6 +4,7 @@ package com.shadowtrace.service;
 import com.shadowtrace.dao.SolutionDAO;
 import com.shadowtrace.model.Solution;
 import com.shadowtrace.model.Case;
+import java.util.List;
 
 public class SolutionService {
 
@@ -29,38 +30,15 @@ public class SolutionService {
             return "Case not found!";
         }
 
-        String correctAnswer = mysteryCase.getCorrectAnswer();
-
-        if (correctAnswer == null || correctAnswer.trim().isEmpty()) {
-            return "Correct answer is not configured for this case!";
-        }
-
-        boolean isCorrect = submittedAnswer.trim()
-                .equalsIgnoreCase(correctAnswer.trim());
-
-        Solution solution = new Solution(
-                0,
-                caseId,
-                userId,
-                submittedAnswer.trim(),
-                isCorrect,
-                null
-        );
-
-        boolean submitted = solutionDAO.submitSolution(solution);
-
-        if (!submitted) {
-            return "Failed to submit solution!";
-        }
-
-        if (isCorrect) {
-
+        EvaluationService evaluationService = new EvaluationService();
+        int score = evaluationService.gradeAndSave(caseId, userId,
+                submittedAnswer.trim(), List.of(), 0);
+        if (score < 0) return "Failed to submit solution!";
+        if (evaluationService.isCorrectAnswer(caseId, submittedAnswer)) {
             caseService.updateCaseStatus(caseId, "SOLVED");
-
-            return "Correct Answer! Mystery Solved!";
+            return "Correct Answer! Mystery Solved! Score: " + score;
         }
-
-        return "Incorrect Answer! Keep investigating!";
+        return "Incorrect Answer! Keep investigating! Score: " + score;
     }
 
     // FETCH SOLUTIONS BY CASE ID
