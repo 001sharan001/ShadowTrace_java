@@ -6,10 +6,15 @@ import java.time.LocalDateTime;
 public class Solution {
 
     private int solutionId;
+    
     private int caseId;
+    
     private int userId;
+    
     private String submittedAnswer;
+    
     private boolean correct;
+    
     private LocalDateTime submittedAt;
 
     public Solution(int solutionId, int caseId,
@@ -72,3 +77,6 @@ public class Solution {
         this.submittedAt = submittedAt;
     }
 }
+
+
+
