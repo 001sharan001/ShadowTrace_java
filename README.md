@@ -17,6 +17,10 @@ The system evaluates submitted answers and automatically updates a case's status
 - **Clue Management:** Add and view clues associated with specific cases.
 - **Solution Management:** Submit answers and view previously submitted solutions.
 - **Automatic Case Evaluation:** Correct answers automatically update the case status to `SOLVED`.
+- **Case Search:** Search cases by title, description, or category keyword.
+- **Difficulty Filter:** Narrow case results to Easy, Medium, or Hard.
+- **Personal Case Notes:** Each detective can save, update, and delete a private note for each case.
+- **Progress and Leaderboard:** Review saved attempts and compare detective scores.
 - **MySQL Database Integration:** Store and retrieve application data using JDBC.
 
 ## 🛠️ Technologies Used
@@ -68,13 +72,9 @@ SHADOWTRACE-CONSOLE/
 
 The application uses a MySQL database named `shadowtrace_db`.
 
-It contains five main tables:
+The database stores users, cases, suspects, clues, solutions, submitted evidence, and private case notes.
 
-1. `users` – Stores registered detective accounts.
-2. `cases` – Stores mystery case information.
-3. `suspects` – Stores suspects associated with cases.
-4. `clues` – Stores clues associated with cases.
-5. `solutions` – Stores submitted answers and evaluation results.
+The SQL setup scripts add the columns and supporting tables required by the application.
 
 ## ⚙️ Installation and Setup
 
@@ -105,37 +105,22 @@ Open MySQL Workbench and execute:
 CREATE DATABASE IF NOT EXISTS shadowtrace_db;
 ```
 
-Import the provided database backup if available. The additional case SQL script is located at:
+Import the project database backup if you have one. Then run these scripts in MySQL Workbench, in this order:
 
-```text
-src/main/java/com/shadowtrace/shadowtrace_add_4_cases.sql
-```
+1. `src/main/java/com/shadowtrace/shadowtrace_evaluation_features.sql` — run once to add evaluation columns and the submitted-evidence table.
+2. `src/main/java/com/shadowtrace/shadowtrace_newly_added_cases.sql` — adds the cases and creates the private case-notes table.
 
-Execute this script in MySQL Workbench to add the four additional mystery cases.
+Both scripts select the `shadowtrace_db` schema.
 
 ### 4. Configure Database Connection
 
-Open:
+The application reads the MySQL password from the `SHADOWTRACE_DB_PASSWORD` environment variable. In the VS Code PowerShell terminal, set it before launching the app:
 
-```text
-src/main/java/com/shadowtrace/database/DatabaseConnection.java
+```powershell
+$env:SHADOWTRACE_DB_PASSWORD = "your-mysql-password"
 ```
 
-Update the database credentials for your local MySQL installation:
-
-```java
-private static final String URL =
-        "jdbc:mysql://localhost:3306/shadowtrace_db";
-
-private static final String USER = "root";
-
-private static final String PASSWORD =
-        "ENTER_YOUR_MYSQL_PASSWORD";
-```
-
-Replace the placeholder with your own local MySQL password.
-
-**Important:** Never upload your actual database password or other credentials to GitHub.
+Keep your actual database password out of source files and GitHub.
 
 ### 5. Compile the Project
 
@@ -166,9 +151,6 @@ The SHADOWTRACE console menu will appear.
 - Password verification is performed against the stored hash.
 - PreparedStatement is used for database queries.
 
-## 🧪 Testing
+## 🧪 Build Check
 
-The application has been tested for:
-
-- User registration and login.
-- Password
+Compile the project with `.\mvnw.cmd clean compile` before running it.
