@@ -1,7 +1,10 @@
 
+
+
 package com.shadowtrace.service;
 
-import com.shadowtrace.dao.CaseDAO;
+import com.shadowtrace.dao.CaseDAO
+    ;
 import com.shadowtrace.model.Case;
 
 public class CaseService {
@@ -38,9 +41,16 @@ public class CaseService {
         if (category == null || category.trim().isEmpty()) category = "GENERAL";
 
         title = title.trim();
+        
+        
         description = description.trim();
+
+        
         difficulty = difficulty.trim();
+
+        
         correctAnswer = correctAnswer.trim();
+        
 
         if (!difficulty.equalsIgnoreCase("Easy")
                 && !difficulty.equalsIgnoreCase("Medium")
@@ -49,10 +59,14 @@ public class CaseService {
             return "Invalid difficulty! Choose Easy, Medium, or Hard.";
         }
 
+        
+
         Case mysteryCase = new Case(
                 0,
                 title,
                 description,
+
+            
                 difficulty.toUpperCase(),
                 "OPEN",
                 correctAnswer,
@@ -73,12 +87,16 @@ public class CaseService {
     public java.util.List<Case> getAllCases() {
 
         return caseDAO.getAllCases();
+
+        
     }
 
     // FETCH CASE BY ID
     public Case getCaseById(int caseId) {
 
         if (caseId <= 0) {
+
+            
             return null;
         }
 
@@ -90,6 +108,8 @@ public class CaseService {
 
         if (caseId <= 0) {
             return "Invalid case ID!";
+
+            
         }
 
         if (status == null) {
@@ -103,6 +123,9 @@ public class CaseService {
                 && !status.equalsIgnoreCase("SOLVED")) {
 
             return "Invalid status! Choose OPEN, IN_PROGRESS, or SOLVED.";
+
+
+            
         }
 
         boolean updated = caseDAO.updateCaseStatus(
@@ -111,8 +134,23 @@ public class CaseService {
 
         if (updated) {
             return "Case status updated successfully!";
+
+
+
+            
         }
 
         return "Case not found or update failed!";
+
+
+
+
+        
     }
+
+    
 }
+
+
+
+
