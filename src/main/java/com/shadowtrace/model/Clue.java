@@ -6,10 +6,15 @@ import java.time.LocalDateTime;
 public class Clue {
 
     private int clueId;
+    
     private int caseId;
+    
     private String clueTitle;
+    
     private String clueDescription;
+    
     private boolean hidden;
+    
     private LocalDateTime createdAt;
 
     public Clue(int clueId, int caseId,
@@ -72,3 +77,8 @@ public class Clue {
         this.createdAt = createdAt;
     }
 }
+
+
+
+
+
