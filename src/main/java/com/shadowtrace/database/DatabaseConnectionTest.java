@@ -24,6 +24,7 @@ public class DatabaseConnectionTest {
         } else {
 
             System.out.println("Please check database settings.");
+            
         }
     }
 }
