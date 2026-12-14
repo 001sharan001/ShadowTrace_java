@@ -1,3 +1,4 @@
+
 #!/bin/sh
 # ----------------------------------------------------------------------------
 # Licensed to the Apache Software Foundation (ASF) under one
@@ -265,6 +266,7 @@ if [ -d "$TMP_DOWNLOAD_DIR/$distributionUrlNameMain" ]; then
     actualDistributionDir="$distributionUrlNameMain"
   fi
 fi
+
 
 # If not found, search for any directory with the Maven executable (for snapshots)
 if [ -z "$actualDistributionDir" ]; then
